@@ -1,6 +1,6 @@
 # 当前研究任务库：四属性与外观，共40题
 
-版本：current-task-bank-v2.0；日期：2026-11-28。范围以[主设计](FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)为准。自然情境已退出计分实验，仅用于demo。
+版本：current-task-bank-v2.0；日期：2026-11-28。范围以[主设计](FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)为准。本题库只属于Project-specific Evaluation。原自然26题方案不恢复；v2.1新增独立真实Selective VR体验后的[SUS系统评估](STANDARDIZED_USABILITY_ASSESSMENT_SUS.md)，不增加本题库题数；demo另行安排。
 
 本文件完整列出当前40张任务卡。每个方向四类情境，每类两题；Task goal、Keep unchanged、Request example为参与者信息，不作为隐藏目标自动发送给模型。参与者可自行表达，不要求照读例句。每题独立起点，同题E/A/N/S四个独立状态，实际澄清结束后才统一开放结果。
 

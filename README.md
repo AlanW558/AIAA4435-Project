@@ -17,11 +17,11 @@
 | 研究流程，桌面 | Comparison > Open Desktop | TutorComparisonDesktop.unity |
 | 研究流程，VR | Comparison > Open VR | TutorComparisonVR.unity |
 
-自由测试可选择 **Four-strategy comparison** 或 **Selective conversation**。比较模式的普通输入、追问及手动控件作用于四策略；四策略按钮只切换查看，澄清回复仅交给提问分支。所有策略完成或明确停止后统一显示该轮结果。现有Unity研究控制器仍按四属性比较、自然模拟Selective的旧任务调度；新的研究设计为四属性＋外观四策略比较，自然会话仅保留作demo，统一调度迁移尚未完成。详见[交互模式](Docs/TutorPersonalization/INTERACTION_MODES.md)。
+自由测试可选择 **Four-strategy comparison** 或 **Selective conversation**。比较模式的普通输入、追问及手动控件作用于四策略；四策略按钮只切换查看，澄清回复仅交给提问分支。所有策略完成或明确停止后统一显示该轮结果。现有Unity研究控制器仍按四属性比较、自然模拟Selective的旧任务调度；新的研究设计分为四属性＋外观四策略比较，以及真实Selective VR使用后的独立完整SUS评估；demo另行安排。统一调度迁移及新SUS采集尚未完成。详见[交互模式](Docs/TutorPersonalization/INTERACTION_MODES.md)。
 
 - [项目与研究文档导航](Docs/README.md)：proposal、Formative、第一次外观实验与当前研究。
 - [Tutor 当前实现与使用说明](Docs/TutorPersonalization/README.md)：任务、问卷版本、语音、日志、保存/导出、验证边界。
-- [最终研究设计 v2.0](Docs/TutorPersonalization/Study/FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)：设计已改为四属性＋外观共40题，每模块20项评分及多选偏好，另有一次总体偏好；自然情境仅用于demo。外观已有独立API/Unity图像辅助材料和四份反馈；Unity控制器仍是32题＋自然评估的旧调度，五模块统一调度及总体偏好尚待接入。
+- [最终研究设计 v2.1](Docs/TutorPersonalization/Study/FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)：设计已改为四属性＋外观共40题，每模块20项评分及多选偏好，另有一次总体偏好；另加实际系统使用后的完整[SUS十题](Docs/TutorPersonalization/Study/STANDARDIZED_USABILITY_ASSESSMENT_SUS.md)，原自然26题组合不恢复。外观已有独立API/Unity图像辅助材料和四份反馈；Unity控制器仍是32题＋自然评估的旧调度，五模块统一调度及总体偏好尚待接入。
 - [当前40题完整任务库](Docs/TutorPersonalization/Study/CURRENT_TASK_BANK_40.md)与[当前问卷内容、评分和数据范围](Docs/TutorPersonalization/Study/CURRENT_QUESTIONNAIRE_AND_DATA_CONTRACT.md)。
 - [原Unity数据保存契约](Docs/TutorPersonalization/Study/STUDY_DATA_PERSISTENCE_CONTRACT.md)与[保存/导出实现](Docs/TutorPersonalization/STUDY_DATA_PERSISTENCE_IMPLEMENTATION.md)。
 

@@ -2,7 +2,7 @@
 
 本目录保存 **4位参与者对同一套外观实验结果的评价**：8道独立任务，每题包含Always Act (E)、Always Ask (A)、Native Gate (N)、Selective (S)四个策略结果。参与者看完外观模块后，对每个策略回答A0–A4五题，共20项1–7评分，并选择一次可多选的策略偏好。
 
-数据采集方式为 `api_assisted_output_review`：API输出和Unity截图已冻结，四位参与者评价的是同一套材料；澄清回复由助手按用户授权代拟，不是四位参与者各自与agent独立完成的澄清对话。自然情境模拟退出当前实验，只保留为后续demo。完整任务和设计见[外观实验设计](../../Docs/TutorPersonalization/Study/APPEARANCE_PARALLEL_STUDY_REDESIGN.md)与[主实验设计](../../Docs/TutorPersonalization/Study/FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)。
+数据采集方式为 `api_assisted_output_review`：API输出和Unity截图已冻结，四位参与者评价的是同一套材料；澄清回复由助手按用户授权代拟，不是四位参与者各自与agent独立完成的澄清对话。本外观比较不恢复原自然26题问卷；主设计v2.1新增的真实系统使用及完整[SUS](../../Docs/TutorPersonalization/Study/STANDARDIZED_USABILITY_ASSESSMENT_SUS.md)作为独立评估，尚无本批对应SUS数据。demo另行安排。完整任务和设计见[外观实验设计](../../Docs/TutorPersonalization/Study/APPEARANCE_PARALLEL_STUDY_REDESIGN.md)与[主实验设计](../../Docs/TutorPersonalization/Study/FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)。
 
 ## 文件与版本
 
