@@ -1,7 +1,7 @@
 # Standardized Usability Assessment — SUS 施测与数据设计
 
-版本：`sus-selective-vr-protocol-v1`；日期：2026-11-29。
-状态：用户已确认新增完整 SUS，和 Project-specific Evaluation 分开评价。本文是研究与保存设计；独立表单、导出器、汇总程序及正式施测尚未实现或验证，不宣称已有 SUS 数据。
+版本：`sus-selective-vr-protocol-v1`；日期：2026-11-29；数据更新：2026-11-30。
+状态：用户已确认新增完整 SUS，和 Project-specific Evaluation 分开评价。独立表单、校验计分程序与审计报告已实现于 `Experiments/sus/`，本批已有四份通过校验的 final 记录（见 §6）。SUS 只评价集成 Selective 系统，不用于四策略比较。
 
 ## 1. 目的与评价对象
 
@@ -57,9 +57,9 @@ SUS 是通用工具，不是 VR 或语音专用工具。这里不以 SUS 检验�
 
 两层分析分开：A0–A4按参与者×domain×策略描述；SUS按参与者×一次实际系统体验描述。同名编号不自动跨数据包配对；没有核实身份与一致范围，不合并人数或做配对检验。
 
-## 5. 独立保存与导出契约（待实现）
+## 5. 独立保存与导出契约（已实现）
 
-计划问卷版本 `sus-original-en-10-v1`；对象说明版本 `sus-selective-vr-instruction-v1`；计划导出 schema `sus-system-feedback-v1`。这些是新数据设计标识，不替换现有属性或外观 JSON 版本，也不宣称既有导入器已支持。
+当前问卷版本 `sus-original-en-10-v1`；对象说明版本 `sus-selective-vr-instruction-v1`；导出 schema `sus-system-feedback-v1`。这些标识不替换现有属性或外观 JSON 版本；`Experiments/sus/score_sus.py` 独立校验和计分，现有四属性/外观汇总器不读取这些文件。
 
 | 字段 | 设计要求 |
 | --- | --- |
@@ -75,14 +75,14 @@ SUS 是通用工具，不是 VR 或语音专用工具。这里不以 SUS 检验�
 | score / score_version | 可由原答案复算的总分及`brooke-original-v1`；不完整时score=null |
 | source_file / source_sha256 | 汇总时保存原始文件来源及摘要；更正采用新记录及替代关系，不静默覆盖 |
 
-建议后续文件位置：`Experiments/sus/results/participant_<id>_<session>.json`，独立汇总 `Experiments/sus/results/aggregate_results.json`。本次只记录方案，不生成任何参与者样例或虚构汇总。现有四属性/外观汇总器不读取这些文件。
+实际文件位置：`Experiments/sus/results/participant_<id>_<session>.json`；空白表单在 `Experiments/sus/blank/`；独立审计报告在 `Experiments/sus/reports/<date>/report.json` 与 `report.md`。只有通过身份、会话、真实体验记录及十题完整性检查的 final 记录进入汇总；报告保留每条来源的 SHA-256，只汇总原始记录、不改写回答，也不把空白或草稿计为0分。
 
 只有身份、会话、真实体验记录及十题完成要求均通过检查的final记录进入有效SUS汇总；数据问题单列，不能静默丢弃。保留原始文件和排除/未完成原因，不把低分或技术故障自动判为无效。原始对话日志沿用现有文本记录，不因新增SUS增加语音留存要求。
 
 ## 6. 实施与报告状态
 
-已确认：两个评估角度、保留现有题目、新增完整SUS、真实使用后单独填写、分别分析。
+已确认并落实：两个评估角度、保留现有题目、新增完整SUS、真实使用后单独填写、分别分析。十题表单、1–5作答校验、反向计分、final缺项拒绝、重复导出去重及独立审计由 `Experiments/sus/score_sus.py` 实现，19项测试覆盖端点、缺项、草稿、重复导出、会话冲突与描述统计。
 
-下一步实施前：冻结体验说明与时长/帮助规则，准备原版十题独立表单，验证1–5作答、反向计分、草稿/提交/导出及重复导入，进行pilot，再采集真实数据。本轮仅更新文档；不改Unity、HTML、现有问卷数据或已发布材料。
+本批四份 final 记录（namespace `selective_vr_sus_2026_11`，SUS01–SUS04）均通过校验；无草稿、无效或需复核记录。个人分数为 80.0、72.5、55.0、85.0；均值 73.12，样本标准差 13.13，中位数 76.25，范围 55–85。按设计不设“通过线”，不将SUS解释为百分比或策略效应，也不与四属性评分合并。55.0那份报告了麦克风未捕获及一次暂停，按规则保留而不自动排除。
 
-PPT的SUS结果页待真实数据到齐再制作。未采集之前只能写成计划；不能从现有五项评分估计SUS，也不能把团队demo当作用户体验证据。
+SUS汇总与Project-specific汇总分开保存。后续正文可直接引用上述描述统计，但必须同时说明体验协议、样本范围、单次施测性质及小样本限制；团队demo不能作为用户体验证据。

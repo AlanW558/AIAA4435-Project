@@ -2,7 +2,7 @@
 
 这里集中保存四属性实验的文本 API 调用入口、可移植试听问卷、参与者反馈和分析 notebook。四策略规则、对话生成、澄清、统一展示屏障与 TTS **继续复用仓库中的权威实现**，不在本目录复制一套策略算法。
 
-**2026-11-29设计更新：** [主实验v2.1](../Docs/TutorPersonalization/Study/FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)已改为四属性＋外观40题；原自然26题组合不恢复；另新增真实Selective VR使用后的完整[SUS系统评估设计](../Docs/TutorPersonalization/Study/STANDARDIZED_USABILITY_ASSESSMENT_SUS.md)，尚未实现独立表单或采集数据。demo分开。`runs/text-check-v4/`、原有scripts及results/P001继续表示此前32题四属性辅助评价。新增[appearance/](appearance/README.md)单独发布四位参与者的外观原始反馈、总数据汇总、问卷快照与可复算脚本；四人评价同一套Unity图像输出。五模块统一调度和总体偏好尚未接入，不把这两类记录合称完整40题样本。
+**2026-11-29设计更新：** [主实验v2.1](../Docs/TutorPersonalization/Study/FINAL_USER_STUDY_DESIGN_4_STRATEGIES.md)已改为四属性＋外观40题；原自然26题组合不恢复；另新增真实Selective VR使用后的完整[SUS系统评估](../Docs/TutorPersonalization/Study/STANDARDIZED_USABILITY_ASSESSMENT_SUS.md)，其表单、校验计分与四份final记录已在[sus/](sus/README.md)发布。demo分开。`runs/text-check-v4/`、原有scripts及`results/P001`继续表示此前32题四属性辅助评价；`results/P002`–`P004`按现行v3多选偏好补齐。新增[appearance/](appearance/README.md)单独发布四位参与者的外观原始反馈、总数据汇总、问卷快照与可复算脚本；四人评价同一套Unity图像输出。[results/summary.md](results/summary.md)给出四份属性问卷的合并描述统计。五模块统一调度和总体偏好尚未接入，不把这两类记录合称完整40题样本。
 
 当前发布包 `runs/text-check-v4/` 包含 **32 道任务、128 段实际回复音频**。每个属性8题（4情境×2题），每个属性填写四策略×5个评分，共20格，再选择一次策略偏好；全四属性共80个评分和4次属性偏好。评分对象是某个属性下的整体表现，不能把它解释成单题评价。
 
@@ -12,9 +12,9 @@
 - [外观总数据汇总](appearance/results/aggregate_results.json)：逐人来源、每策略各题的描述统计与多选偏好计数。
 - [当前40题任务库](../Docs/TutorPersonalization/Study/CURRENT_TASK_BANK_40.md)和[当前问卷与数据规范](../Docs/TutorPersonalization/Study/CURRENT_QUESTIONNAIRE_AND_DATA_CONTRACT.md)：五方向任务、两套准确英文题干、来源与评分方式。
 
-下文命令与P001更正记录继续只适用于原四属性数据包；外观使用其独立README中的脚本，不导入旧四属性汇总。
+下文命令适用于四属性数据包（P001–P004）；外观与SUS使用各自README中的脚本，不导入旧四属性汇总。
 
-## 四属性材料与参与者1
+## 四属性材料与参与者1–4
 
 | 内容 | 位置 |
 | --- | --- |
@@ -23,10 +23,17 @@
 | 32题题目、request、各策略实际回复、澄清及设置 | [runs/text-check-v4/review-data.json](runs/text-check-v4/review-data.json) |
 | 来源、版本及每个音频的 SHA-256 | [runs/text-check-v4/manifest.json](runs/text-check-v4/manifest.json) |
 | 参与者1完整原始下载、规范化数据及更正 | [results/participant_001.json](results/participant_001.json) |
+| 参与者2–4的规范化数据 | [results/participant_002.json](results/participant_002.json)、[003](results/participant_003.json)、[004](results/participant_004.json) |
 | 总汇总（含逐人明细与可复算统计） | [results/aggregate_results.json](results/aggregate_results.json) |
+| 四份合并描述统计 | [results/summary.md](results/summary.md)、[summary.json](results/summary.json) |
+| SUS表单、四份final记录与审计报告 | [sus/README.md](sus/README.md) |
 | 已执行、嵌入三组图表的分析 | [analysis/analyze_results.ipynb](analysis/analyze_results.ipynb) |
 
 参与者1编号为 `P001`，显示名为“参与者1”。数据来自原始 **attribute-summary-feedback-v2**，不是重新填写的 v3。其 tone 原偏好 `unable_to_judge` 经本人明确说明，更正为同时偏好 **N 与 S**，各计 **1票**；speech rate、reply length、voice 的偏好均为 S。**其余80项评分未修改**。原 JSON 值完整保存在 `source_export`，原始文件字节保存在 `results/source_exports/`；[明确更正记录](results/amendments/P001-tone-preference.json)与[来源说明](results/provenance/P001.json)单独保留。这个更正不会自动应用到其他参与者。
+
+参与者2–4编号为 `P002`–`P004`，使用 v3 多选偏好页面；每人四属性各20项，共80项评分。偏好集合按页面上限保留，可在同一属性同时选择多种策略。规范化数据写入 `results/participant_00X.json`，原始下载字节在 `results/source_exports/`，来源说明在 `results/provenance/`。
+
+`aggregate_results.json` 按问卷版本分 cohort：P001（v2）为1人 cohort，P002–P004（v3）为3人 cohort，程序不会把两种版本静默合并。`results/summary.md` 另按四名参与者对同五项、同1–7量尺作合并描述统计；该合并只用于描述，不改变 cohort 记录，也不检验版本差异。
 
 本批请求与澄清由助手经用户授权代拟或修订，评分由参与者填写；不将这些文本冒称为参与者口述。音频产生于本次后续澄清修复之前，打包没有重新调用模型或更正旧输出，不能以本批评分验证之后的修复效果。
 

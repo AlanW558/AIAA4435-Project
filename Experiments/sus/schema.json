@@ -1,0 +1,444 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Selective VR SUS local record",
+  "description": "Shape contract. score_sus.py additionally checks strict JSON integer representation, timezone/timing, provenance, corrections and duplicates. Draft fields may remain null.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "collection_slot",
+    "participant_id",
+    "participant_namespace",
+    "assessment_session_id",
+    "exposure_session_id",
+    "assessment_type",
+    "evaluation_target",
+    "protocol_version",
+    "questionnaire_version",
+    "instruction_version",
+    "system_version",
+    "configuration_ref",
+    "device",
+    "exposure",
+    "prior_exposure",
+    "answers",
+    "status",
+    "saved_at",
+    "submitted_at",
+    "score",
+    "score_version",
+    "supersedes_source_sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "sus-system-feedback-v1"
+    },
+    "collection_slot": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participant_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participant_namespace": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assessment_session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exposure_session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assessment_type": {
+      "const": "standardized_usability"
+    },
+    "evaluation_target": {
+      "const": "vr_tutor_selective"
+    },
+    "protocol_version": {
+      "const": "sus-selective-vr-protocol-v1"
+    },
+    "questionnaire_version": {
+      "const": "sus-original-en-10-v1"
+    },
+    "instruction_version": {
+      "const": "sus-selective-vr-instruction-v1"
+    },
+    "system_version": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "application",
+        "backend",
+        "model"
+      ],
+      "properties": {
+        "application": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "configuration_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "platform",
+        "model"
+      ],
+      "properties": {
+        "platform": {
+          "const": "vr_headset"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exposure": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "kind": {
+          "const": "actual_vr"
+        },
+        "strategy": {
+          "const": "S"
+        },
+        "interaction_performed": {
+          "const": true
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "actual_functions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "help": {
+          "type": "array"
+        },
+        "technical_faults": {
+          "type": "array"
+        },
+        "pauses": {
+          "type": "array"
+        },
+        "ended_early": {
+          "type": "boolean"
+        },
+        "end_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "strategy",
+        "interaction_performed",
+        "started_at",
+        "ended_at",
+        "duration_seconds",
+        "actual_functions",
+        "help",
+        "technical_faults",
+        "pauses",
+        "ended_early"
+      ]
+    },
+    "prior_exposure": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "status",
+        "description"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SUS01",
+        "SUS02",
+        "SUS03",
+        "SUS04",
+        "SUS05",
+        "SUS06",
+        "SUS07",
+        "SUS08",
+        "SUS09",
+        "SUS10"
+      ],
+      "properties": {
+        "SUS01": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS02": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS03": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS04": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS05": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS06": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS07": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS08": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS09": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "SUS10": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "final"
+      ]
+    },
+    "saved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "submitted_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_version": {
+      "const": "brooke-original-v1"
+    },
+    "supersedes_source_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "final"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "participant_namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment_session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exposure_session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "configuration_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "saved_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "submitted_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "system_version": {
+            "type": "object"
+          },
+          "device": {
+            "type": "object"
+          },
+          "exposure": {
+            "type": "object"
+          },
+          "prior_exposure": {
+            "type": "object"
+          },
+          "answers": {
+            "properties": {
+              "SUS01": {
+                "type": "integer"
+              },
+              "SUS02": {
+                "type": "integer"
+              },
+              "SUS03": {
+                "type": "integer"
+              },
+              "SUS04": {
+                "type": "integer"
+              },
+              "SUS05": {
+                "type": "integer"
+              },
+              "SUS06": {
+                "type": "integer"
+              },
+              "SUS07": {
+                "type": "integer"
+              },
+              "SUS08": {
+                "type": "integer"
+              },
+              "SUS09": {
+                "type": "integer"
+              },
+              "SUS10": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
