@@ -37,7 +37,7 @@ class AmbiguityContractTests(unittest.TestCase):
         return selective_decision(normalized["proposal"], self.state.snapshot()["settings"], [])
 
     def test_versions_and_legacy_single_candidates_remain_usable(self):
-        self.assertEqual(INTERPRETER_VERSION, "tutor-interpretation-v9")
+        self.assertEqual(INTERPRETER_VERSION, "tutor-interpretation-v11")
         self.assertEqual(POLICY_VERSION, "tutor-gates-v4")
         for patch, query in (({"tone": "friendly"}, "Use a friendly tone."),
                              ({"tone": "professional"}, "Keep the current professional tone."),

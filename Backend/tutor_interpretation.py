@@ -8,7 +8,7 @@ from tutor_state import FIELDS, REPLY_LENGTH_GUIDANCE, validate_patch, validate_
 from tutor_capabilities import DIALOGUE_FIELDS, RateLimitError, candidate_patch, public_capabilities
 
 
-INTERPRETER_VERSION = "tutor-interpretation-v9"
+INTERPRETER_VERSION = "tutor-interpretation-v11"
 TUTOR_INTERPRETER_PROMPT = '''Interpret the user's public request to a VR tutor.
 You classify intent and propose interpretations, NOT decide whether to ask or act.
 Never answer the learning question or claim a change has happened.
@@ -137,13 +137,40 @@ every other setting. Do not invent ambiguity for a clear single structure.
 Use 1..3 plausible distinct patches. A request to keep the current structure can use
 its current value or {}. Choose one common default without any strategy knowledge.
 Resolve historical references using supplied public before/after states and conversation
-only. task_start_settings is the immutable PUBLIC setting snapshot at this task's
+only. BOTH before and after are observed public states. The before state of the first
+supplied change is valid evidence of an earlier setting, even when it differs from
+task_start_settings; do not discard it because no separate change assigned that value.
+"The previous colour" normally means the value immediately before the latest change
+to colour, not before a later unrelated accessory change. "An earlier colour" without
+an identified occasion may have several referents. Earlier is NOT synonymous with
+previous/last: if multiple distinct earlier values are supplied, "that earlier colour"
+alone does not identify the latest one. Record reference ambiguity and retain the
+grounded alternatives unless an explicit value, ordinal or public occasion identifies
+one. field_history is a mechanical index of the supplied change_history, including
+before values; earlier_distinct_values excludes the current value, previous_value is
+the value before the last actual change of THAT FIELD, and earliest_supplied_value
+is not necessarily the participant task-start value. No task goal is encoded in it.
+Keep uncertainty when the public
+wording and history genuinely leave the referent open; do not add it solely because
+more than one historical state exists.
+task_start_settings is the immutable PUBLIC setting snapshot at this task's
 start, after any demonstration setup and before participant changes. It is NOT the
 application defaults in capabilities.defaults and NOT the current settings. For
 'restore what we started this task with' use the requested fields from
  task_start_settings, preserving all others. A task can start at speech_rate=1.20;
 restoring it must not silently use the model-default multiplier 1.00. If that snapshot
-is absent and the start cannot be grounded in supplied history, report unresolved. A unique previous structure gives one candidate; genuinely ambiguous references
+is absent and the start cannot be grounded in supplied history, report unresolved.
+The earliest supplied history and the participant task start can differ: preparatory
+demonstration changes may precede that snapshot. Do not equate a conversational
+"at the start" with the application snapshot when the user explicitly identifies a
+different supported target. A latest explicit choice identifies the requested value:
+"I meant red at the beginning, not green" requests red, while its temporal description
+may refer to the demonstration history. The named positive target, not the rejected
+value or an old offered option, controls the change. Even if that temporal description
+cannot be verified, a clear explicit supported target can be applied as a new choice;
+do not assert it occurred historically. Without an explicit target or a grounded
+unique referent, keep the reference unresolved. Preserve unrelated current settings.
+A unique previous structure gives one candidate; genuinely ambiguous references
 give distinct candidates plus unresolved_references. Missing history must not be invented.
 Use possible_soft_preference_overrides only for a preference actually supplied that may
 be overridden without clear authorization. Explicit 'although usually X, this time Y'
@@ -243,6 +270,7 @@ def build_context(query, snapshot, *, preferences=None, pending=None, answering_
         conversation.append({"sequence": exchange["id"], "settings": _public_settings(exchange["settings"]),
                              "messages": messages})
     context = {"query": query, "settings": settings, "change_history": changes,
+            "field_history": _field_history(changes, settings),
             "task_start_settings": _public_settings(snapshot["task_start_settings"]) if snapshot.get("task_start_settings") is not None else None,
             "conversation": conversation, "soft_preferences": _preferences([] if preferences is None else preferences),
             "pending": _pending(pending), "implemented_fields": list(FIELDS),
@@ -253,6 +281,78 @@ def build_context(query, snapshot, *, preferences=None, pending=None, answering_
     if answering_pending_question:
         context["answering_pending_question"] = True
     return context
+
+
+def _field_history(changes, settings):
+    """Index only supplied changed-field states; never infer a missing baseline."""
+    result = {}
+    for field in FIELDS:
+        events = [item for item in changes if item["before"][field] != item["after"][field]]
+        if not events:
+            continue
+        values = []
+        for item in events:
+            for value in (item["before"][field], item["after"][field]):
+                if value not in values:
+                    values.append(value)
+        result[field] = {"earliest_supplied_value": events[0]["before"][field],
+                         "previous_value": events[-1]["before"][field],
+                         "earlier_distinct_values": [value for value in values if value != settings[field]]}
+    return result
+
+
+_REFERENCE_FIELD_WORDS = {
+    "speech_rate": r"speech rate|speaking rate|speaking speed|pace|speed",
+    "reply_length": r"reply length|reply structure|answer length|answer structure|response length|response structure",
+    "tone": r"tone|wording style|tone style", "voice": r"voice",
+    "avatar_id": r"avatar|character|tutor model", "outfit": r"outfit|clothes|clothing",
+    "jacket_color": r"(?:(?:jacket|clothes|clothing|outfit)\s+)?colou?r",
+    "accessory": r"accessory", "scale": r"size|scale|height"}
+
+
+def _retain_bare_earlier_reference(proposal, result, context):
+    """Protect a bounded, explicit reference construction, not arbitrary prose.
+
+    This recognizes only a whole imperative clause ending after an unqualified
+    'that/an/the earlier <field>'. Named values, ordinals, time qualifiers, negation,
+    quotations and different reference wording stay with the interpreter. It adds
+    uncertainty, never a candidate, goal value or decision for any strategy.
+    """
+    prefix = (r"^\s*(?:(?:can|could|would) you\s+|I (?:want|would like) you to\s+)?"
+              r"(?:please\s+)?(?:go back to|switch back to|change back to|return to|revert to|restore|use)\s+"
+              r"(?:that|an?|the)\s+earlier\s+")
+    ending = r"(?:\s+setting)?(?=\s*(?:[,.;!?]|$)|\s+(?:and|but)\s+(?:keep|leave)\b)"
+    histories = _field_history(context["change_history"], context["settings"])
+    for field in result["requested_fields"]:
+        if field not in _REFERENCE_FIELD_WORDS or field in result["preserved_fields"]:
+            continue
+        values = histories.get(field, {}).get("earlier_distinct_values", [])
+        if len(values) < 2:
+            continue
+        match = re.match(prefix + r"(?:" + _REFERENCE_FIELD_WORDS[field] + r")" + ending,
+                         context["query"], re.IGNORECASE)
+        if not match:
+            continue
+        tail = context["query"][match.end():].lstrip(" ,.;!?").strip()
+        keep_tail = (r"(?:(?:but|and)\s+)?(?:please\s+)?(?:keep|leave)\s+"
+                     r"(?:(?:the|my|your|current)\s+)?"
+                     r"(?:hat|glasses|accessory|outfit|clothes|clothing|colou?r|jacket colou?r|"
+                     r"voice|tone|speech rate|speaking speed|reply length|size|scale|avatar|"
+                     r"everything else|all (?:other )?settings)"
+                     r"(?:\s+(?:unchanged|the same|as (?:it is|they are)|on))?[.!?]?")
+        if tail and not re.fullmatch(keep_tail, tail, re.IGNORECASE):
+            # A later clause may name a colour, occasion or other disambiguator.
+            # Only a single simple keep phrase is known to be harmless; arbitrary
+            # prose after keep could include 'and use blue', so leave it to the model.
+            continue
+        evidence = match.group(0).strip()
+        if not any(item["kind"] == "reference" and field in item["fields"]
+                   for item in proposal["ambiguities"]):
+            # Reuse the bounded array; other existing ambiguities remain intact.
+            if len(proposal["ambiguities"]) < 4:
+                proposal["ambiguities"].append({"kind": "reference", "fields": [field], "evidence": evidence})
+        if evidence not in proposal["unresolved_references"] and len(proposal["unresolved_references"]) < 10:
+            proposal["unresolved_references"].append(evidence)
 
 
 def _text(value, limit=2000, empty=False):
@@ -486,6 +586,7 @@ def normalize_interpretation(raw, context):
         else:
             proposal["default_id"] = remap[proposal["default_id"]]
         proposal["candidates"] = candidates
+        _retain_bare_earlier_reference(proposal, result, context)
         # An invented preference flag cannot by itself create a strategy trigger.
         if not context["soft_preferences"]:
             proposal["possible_soft_preference_overrides"] = []

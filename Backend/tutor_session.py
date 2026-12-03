@@ -34,6 +34,14 @@ The participant's full latest answer may correct a mistaken interpretation in th
 original question. An offered choice is not a restriction on which supported fields
 the answer may clarify. Include every explicit change and keep constraint in the
 latest answer; do not reduce a compound answer to a yes for an existing option.
+When the latest answer explicitly names a supported target and rejects an offered
+value, use the named target. A descriptive phrase such as "the red from the beginning"
+does not nullify that explicit choice just because task_start_settings has another
+colour. Supplied change_history before states are historical evidence too; the first
+before state can precede task_start_settings. Do not claim an unverified history,
+but do not require historical proof to apply an explicitly selected supported value.
+If the answer only says "at the start" without naming a target, resolve from the
+appropriate public snapshot/history or retain genuinely remaining uncertainty.
 For example, keeping detailed content while specifying a numeric speaking pace must
 retain the detailed structure AND apply the stated pace, even if the old option only
 mentioned reply length. Do not preserve uncertainty that this answer has resolved;
