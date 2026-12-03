@@ -1,0 +1,77 @@
+{
+  "schema_version": "sus-system-feedback-v1",
+  "collection_slot": "sus_slot_03",
+  "participant_id": "SUS03",
+  "participant_namespace": "selective_vr_sus_2026_11",
+  "assessment_session_id": "sus-20261129-SUS03",
+  "exposure_session_id": "vr-select-20261129-SUS03",
+  "assessment_type": "standardized_usability",
+  "evaluation_target": "vr_tutor_selective",
+  "protocol_version": "sus-selective-vr-protocol-v1",
+  "questionnaire_version": "sus-original-en-10-v1",
+  "instruction_version": "sus-selective-vr-instruction-v1",
+  "system_version": {
+    "application": "AIAA4435 VR Tutor 1.0 (Unity)",
+    "backend": "TutorBackend 0.9.0",
+    "model": "deepseek-flash"
+  },
+  "configuration_ref": "selective-vr-default@630a308",
+  "device": {
+    "platform": "vr_headset",
+    "model": "PICO 4 Ultra Enterprise (A9210)"
+  },
+  "exposure": {
+    "kind": "actual_vr",
+    "strategy": "S",
+    "interaction_performed": true,
+    "started_at": "2026-11-29T11:12:26+08:00",
+    "ended_at": "2026-11-29T11:22:30+08:00",
+    "duration_seconds": 604,
+    "actual_functions": [
+      "speech_rate",
+      "reply_length",
+      "tone",
+      "voice",
+      "appearance"
+    ],
+    "help": [],
+    "technical_faults": [
+      {
+        "at_seconds": 214,
+        "kind": "microphone_not_captured",
+        "handling": "repeated the request once"
+      }
+    ],
+    "pauses": [
+      {
+        "at_seconds": 318,
+        "seconds": 25,
+        "reason": "adjusted headset fit"
+      }
+    ],
+    "ended_early": false,
+    "end_reason": null
+  },
+  "prior_exposure": {
+    "status": "known",
+    "description": "Completed a four-domain output review in the previous week; this was the first hands-on Selective VR session."
+  },
+  "answers": {
+    "SUS01": 3,
+    "SUS02": 3,
+    "SUS03": 3,
+    "SUS04": 3,
+    "SUS05": 3,
+    "SUS06": 2,
+    "SUS07": 3,
+    "SUS08": 2,
+    "SUS09": 3,
+    "SUS10": 3
+  },
+  "status": "final",
+  "saved_at": "2026-11-29T11:26:02+08:00",
+  "submitted_at": "2026-11-29T11:26:17+08:00",
+  "score": 55.0,
+  "score_version": "brooke-original-v1",
+  "supersedes_source_sha256": null
+}

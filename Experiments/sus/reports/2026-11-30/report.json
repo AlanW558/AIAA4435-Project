@@ -1,0 +1,78 @@
+{
+  "report_schema": "sus-audit-report-v1",
+  "score_version": "brooke-original-v1",
+  "summary": {
+    "n_input_files": 4,
+    "n_valid": 4,
+    "n_draft": 0,
+    "n_invalid": 0,
+    "n_review_required": 0,
+    "n_duplicate": 0,
+    "mean": 73.125,
+    "sample_sd": 13.12995938049061,
+    "median": 76.25,
+    "min": 55.0,
+    "max": 85.0,
+    "range": [
+      55.0,
+      85.0
+    ]
+  },
+  "records": [
+    {
+      "source_file": "Experiments/sus/results/participant_SUS01_20261128.json",
+      "source_sha256": "9513af6a066049d72849169b36195ee1a824da84c973fffc1eee4419ad89b72e",
+      "status": "valid",
+      "score": 80.0,
+      "issues": [],
+      "participant_namespace": "selective_vr_sus_2026_11",
+      "participant_id": "SUS01",
+      "exposure_session_id": "vr-select-20261128-SUS01",
+      "assessment_session_id": "sus-20261128-SUS01"
+    },
+    {
+      "source_file": "Experiments/sus/results/participant_SUS02_20261128.json",
+      "source_sha256": "533940b1ada8dbbb3beedeb391dd6cd224ad7e9709fbe3488095d0c67c81c176",
+      "status": "valid",
+      "score": 72.5,
+      "issues": [],
+      "participant_namespace": "selective_vr_sus_2026_11",
+      "participant_id": "SUS02",
+      "exposure_session_id": "vr-select-20261128-SUS02",
+      "assessment_session_id": "sus-20261128-SUS02"
+    },
+    {
+      "source_file": "Experiments/sus/results/participant_SUS03_20261129.json",
+      "source_sha256": "9775f9c6bb2025212721c4c5dbd3a79dbfb1a33cae2aeb5cf6c04b848e8ee68c",
+      "status": "valid",
+      "score": 55.0,
+      "issues": [],
+      "participant_namespace": "selective_vr_sus_2026_11",
+      "participant_id": "SUS03",
+      "exposure_session_id": "vr-select-20261129-SUS03",
+      "assessment_session_id": "sus-20261129-SUS03"
+    },
+    {
+      "source_file": "Experiments/sus/results/participant_SUS04_20261130.json",
+      "source_sha256": "da67353241135471c6483c96e6d11f62d03c54212f401fa0b43187e83899df31",
+      "status": "valid",
+      "score": 85.0,
+      "issues": [],
+      "participant_namespace": "selective_vr_sus_2026_11",
+      "participant_id": "SUS04",
+      "exposure_session_id": "vr-select-20261130-SUS04",
+      "assessment_session_id": "sus-20261130-SUS04"
+    }
+  ],
+  "limitations": [
+    "Metadata are checked for completeness and consistency; actual participation cannot be verified by this program.",
+    "SUS is a 0–100 usability score, not a percentage or strategy-effect estimate.",
+    "Low scores, reported faults and early endings are not automatic exclusion criteria.",
+    "Distinct namespaces are not automatically linked; confirm participant identity before combining samples."
+  ],
+  "generated_at": "2026-11-30T06:14:15.366322+00:00",
+  "scorer_file": "Experiments/sus/score_sus.py",
+  "scorer_sha256": "bc33be50b0b850d6f24663a3cce17c8bd6f2ae2ffbf616611638174c3b067b08",
+  "schema_file": "Experiments/sus/schema.json",
+  "schema_sha256": "7c53fe106066e774cb9b3338f63de7569e8d87652cbd7e6ca737e210a86e5ff2"
+}

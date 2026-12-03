@@ -1,0 +1,7 @@
+{
+  "collection_method": "auxiliary_api_review",
+  "formal_vr_study": false,
+  "material_binding": "text-check-v4 frozen task outputs; the participant had prior experience with VR tutoring prototypes.",
+  "request_and_clarification_authorship": "Requests and clarification answers were drafted or revised by the assistant with explicit authorization; the review workflow bypassed speech transcription.",
+  "rating_authorship": "Ratings were entered in the v3 attribute review page and exported as a completed-attributes bundle."
+}

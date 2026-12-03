@@ -1,0 +1,1298 @@
+{
+  "schema": "project-specific-summary-v1",
+  "n_participants": 4,
+  "versions": {
+    "attribute-summary-feedback-v2": 1,
+    "attribute-summary-feedback-v3": 3
+  },
+  "items": [
+    {
+      "domain": "speech_rate",
+      "item_id": "A0",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 4.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 4.5,
+          "min": 4,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 6.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "speech_rate",
+      "item_id": "A1",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 6.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 6.5,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3,
+          "sample_sd": 0.0,
+          "median": 3.0,
+          "min": 3,
+          "max": 3,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.0,
+          "median": 6.0,
+          "min": 6,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "speech_rate",
+      "item_id": "A2",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3,
+          "sample_sd": 0.0,
+          "median": 3.0,
+          "min": 3,
+          "max": 3,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.5,
+          "median": 5.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "speech_rate",
+      "item_id": "A3",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3.25,
+          "sample_sd": 0.5,
+          "median": 3.0,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3.25,
+          "sample_sd": 0.5,
+          "median": 3.0,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "speech_rate",
+      "item_id": "A4",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 4,
+          "sample_sd": 0.0,
+          "median": 4.0,
+          "min": 4,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3.75,
+          "sample_sd": 0.5,
+          "median": 4.0,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 1.4142135623730951,
+          "median": 6.5,
+          "min": 4,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "reply_length",
+      "item_id": "A0",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6.75,
+          "sample_sd": 0.5,
+          "median": 7.0,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 6.5,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "reply_length",
+      "item_id": "A1",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3.25,
+          "sample_sd": 0.5,
+          "median": 3.0,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.0,
+          "median": 6.0,
+          "min": 6,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "reply_length",
+      "item_id": "A2",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3.25,
+          "sample_sd": 0.5,
+          "median": 3.0,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "reply_length",
+      "item_id": "A3",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "reply_length",
+      "item_id": "A4",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 4.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 4.5,
+          "min": 4,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 4.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 4.5,
+          "min": 3,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 6.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 6.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "tone",
+      "item_id": "A0",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6.75,
+          "sample_sd": 0.5,
+          "median": 7.0,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 6.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "tone",
+      "item_id": "A1",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 6.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 4,
+          "sample_sd": 0.0,
+          "median": 4.0,
+          "min": 4,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6.25,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 1.2909944487358056,
+          "median": 5.5,
+          "min": 4,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "tone",
+      "item_id": "A2",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 4,
+          "sample_sd": 0.0,
+          "median": 4.0,
+          "min": 4,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.5,
+          "median": 5.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "tone",
+      "item_id": "A3",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 6.5,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "tone",
+      "item_id": "A4",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 5,
+          "sample_sd": 0.0,
+          "median": 5.0,
+          "min": 5,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 4.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 4.5,
+          "min": 4,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6.75,
+          "sample_sd": 0.5,
+          "median": 7.0,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 1.4142135623730951,
+          "median": 6.5,
+          "min": 4,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "voice",
+      "item_id": "A0",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 4.75,
+          "sample_sd": 0.9574271077563381,
+          "median": 4.5,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 6,
+          "sample_sd": 0.816496580927726,
+          "median": 6.0,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 5,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "voice",
+      "item_id": "A1",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 6.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 6.5,
+          "min": 6,
+          "max": 7,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 3.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.75,
+          "sample_sd": 0.5,
+          "median": 6.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "voice",
+      "item_id": "A2",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.5,
+          "median": 5.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.5,
+          "median": 5.0,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 1.0,
+          "median": 6.0,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "voice",
+      "item_id": "A3",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 3.25,
+          "sample_sd": 0.5,
+          "median": 3.0,
+          "min": 3,
+          "max": 4,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 4,
+          "sample_sd": 0.816496580927726,
+          "median": 4.0,
+          "min": 3,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.25,
+          "sample_sd": 0.9574271077563381,
+          "median": 5.5,
+          "min": 4,
+          "max": 6,
+          "missing_by_status": []
+        }
+      }
+    },
+    {
+      "domain": "voice",
+      "item_id": "A4",
+      "conditions": {
+        "E": {
+          "n_valid": 4,
+          "mean": 4.25,
+          "sample_sd": 0.5,
+          "median": 4.0,
+          "min": 4,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "A": {
+          "n_valid": 4,
+          "mean": 4.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 4.5,
+          "min": 4,
+          "max": 5,
+          "missing_by_status": []
+        },
+        "N": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 0.5773502691896257,
+          "median": 5.5,
+          "min": 5,
+          "max": 6,
+          "missing_by_status": []
+        },
+        "S": {
+          "n_valid": 4,
+          "mean": 5.5,
+          "sample_sd": 1.2909944487358056,
+          "median": 5.5,
+          "min": 4,
+          "max": 7,
+          "missing_by_status": []
+        }
+      }
+    }
+  ],
+  "differences": [
+    {
+      "participant_id": "P001",
+      "domain": "speech_rate",
+      "S_minus_N": [
+        2,
+        0,
+        1,
+        1,
+        2
+      ],
+      "S_minus_A": [
+        1,
+        3,
+        -1,
+        3,
+        3
+      ],
+      "S_minus_E": [
+        3,
+        -1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "participant_id": "P001",
+      "domain": "reply_length",
+      "S_minus_N": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "S_minus_A": [
+        0,
+        4,
+        0,
+        3,
+        2
+      ],
+      "S_minus_E": [
+        0,
+        1,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "participant_id": "P001",
+      "domain": "tone",
+      "S_minus_N": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "S_minus_A": [
+        0,
+        3,
+        0,
+        2,
+        2
+      ],
+      "S_minus_E": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "participant_id": "P001",
+      "domain": "voice",
+      "S_minus_N": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "S_minus_A": [
+        0,
+        3,
+        0,
+        2,
+        1
+      ],
+      "S_minus_E": [
+        1,
+        -1,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "participant_id": "P002",
+      "domain": "speech_rate",
+      "S_minus_N": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "S_minus_A": [
+        1,
+        3,
+        0,
+        2,
+        3
+      ],
+      "S_minus_E": [
+        2,
+        0,
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "participant_id": "P002",
+      "domain": "reply_length",
+      "S_minus_N": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "S_minus_A": [
+        1,
+        2,
+        0,
+        2,
+        2
+      ],
+      "S_minus_E": [
+        1,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "participant_id": "P002",
+      "domain": "tone",
+      "S_minus_N": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "S_minus_A": [
+        1,
+        2,
+        1,
+        3,
+        2
+      ],
+      "S_minus_E": [
+        1,
+        0,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "participant_id": "P002",
+      "domain": "voice",
+      "S_minus_N": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "S_minus_A": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "S_minus_E": [
+        1,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "participant_id": "P003",
+      "domain": "speech_rate",
+      "S_minus_N": [
+        1,
+        -1,
+        0,
+        0,
+        1
+      ],
+      "S_minus_A": [
+        1,
+        2,
+        -1,
+        2,
+        2
+      ],
+      "S_minus_E": [
+        1,
+        -2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "participant_id": "P003",
+      "domain": "reply_length",
+      "S_minus_N": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "S_minus_A": [
+        1,
+        3,
+        1,
+        3,
+        2
+      ],
+      "S_minus_E": [
+        1,
+        -1,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "participant_id": "P003",
+      "domain": "tone",
+      "S_minus_N": [
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "S_minus_A": [
+        1,
+        1,
+        0,
+        3,
+        2
+      ],
+      "S_minus_E": [
+        1,
+        -2,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "participant_id": "P003",
+      "domain": "voice",
+      "S_minus_N": [
+        0,
+        -1,
+        1,
+        0,
+        0
+      ],
+      "S_minus_A": [
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "S_minus_E": [
+        1,
+        -2,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "participant_id": "P004",
+      "domain": "speech_rate",
+      "S_minus_N": [
+        -1,
+        -2,
+        -1,
+        -1,
+        -2
+      ],
+      "S_minus_A": [
+        0,
+        1,
+        -1,
+        2,
+        1
+      ],
+      "S_minus_E": [
+        1,
+        -2,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "participant_id": "P004",
+      "domain": "reply_length",
+      "S_minus_N": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -2
+      ],
+      "S_minus_A": [
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "S_minus_E": [
+        0,
+        -1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "participant_id": "P004",
+      "domain": "tone",
+      "S_minus_N": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -3
+      ],
+      "S_minus_A": [
+        -1,
+        0,
+        -1,
+        2,
+        0
+      ],
+      "S_minus_E": [
+        -1,
+        -1,
+        0,
+        2,
+        -1
+      ]
+    },
+    {
+      "participant_id": "P004",
+      "domain": "voice",
+      "S_minus_N": [
+        -1,
+        -1,
+        -1,
+        -2,
+        -2
+      ],
+      "S_minus_A": [
+        0,
+        0,
+        -1,
+        1,
+        0
+      ],
+      "S_minus_E": [
+        1,
+        -2,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "preferences": {
+    "speech_rate": {
+      "votes": {
+        "E": 1,
+        "A": 0,
+        "N": 1,
+        "S": 3,
+        "no_preference": 0
+      },
+      "n_answered": 4,
+      "multi_select": 1
+    },
+    "reply_length": {
+      "votes": {
+        "E": 0,
+        "A": 0,
+        "N": 1,
+        "S": 4,
+        "no_preference": 0
+      },
+      "n_answered": 4,
+      "multi_select": 1
+    },
+    "tone": {
+      "votes": {
+        "E": 0,
+        "A": 0,
+        "N": 3,
+        "S": 3,
+        "no_preference": 0
+      },
+      "n_answered": 4,
+      "multi_select": 2
+    },
+    "voice": {
+      "votes": {
+        "E": 0,
+        "A": 0,
+        "N": 2,
+        "S": 2,
+        "no_preference": 0
+      },
+      "n_answered": 4,
+      "multi_select": 0
+    }
+  }
+}
